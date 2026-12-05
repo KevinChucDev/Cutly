@@ -1,0 +1,575 @@
+/* resources/css/cutly.css */
+:root {
+    --lime: #b9f36a;
+    --lime2: #a6e64d;
+    --ink: #1d2419;
+    --muted: #7e8777;
+    --line: #e8ede2;
+    --bg: #f6f8f3;
+    --white: #fff;
+    --dark: #20271d;
+    --soft: #eef5e5;
+    --red: #df6959;
+    --amber: #b78328;
+    --shadow: 0 14px 40px #29351b0b;
+    --g-tint: rgba(255, 255, 255, 0.50);
+    --g-line: rgba(255, 255, 255, 0.78);
+    --g-hi: rgba(255, 255, 255, 0.95);
+    --g-lo: rgba(255, 255, 255, 0.28);
+    --g-shadow: 0 12px 34px rgba(36, 52, 24, 0.14);
+    --g-blur: blur(22px) saturate(180%);
+}
+
+body.dark-mode {
+    color-scheme: dark;
+    --ink: #edf2e8;
+    --muted: #a4af9b;
+    --line: #343d30;
+    --bg: #171d15;
+    --white: #222a1f;
+    --dark: #10160f;
+    --soft: #293523;
+    --shadow: 0 14px 40px #0005;
+    --g-tint: rgba(38, 48, 35, 0.50);
+    --g-line: rgba(255, 255, 255, 0.14);
+    --g-hi: rgba(255, 255, 255, 0.26);
+    --g-lo: rgba(255, 255, 255, 0.06);
+    --g-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font: 14px 'DM Sans', sans-serif;
+    background-image:
+        radial-gradient(circle at 10% 6%, rgba(185, 243, 106, 0.34), transparent 36%),
+        radial-gradient(circle at 90% 20%, rgba(125, 190, 255, 0.20), transparent 34%),
+        radial-gradient(circle at 72% 96%, rgba(185, 243, 106, 0.26), transparent 40%);
+    background-attachment: fixed;
+}
+
+body.dark-mode {
+    background-image:
+        radial-gradient(circle at 10% 6%, rgba(185, 243, 106, 0.13), transparent 36%),
+        radial-gradient(circle at 90% 20%, rgba(90, 150, 230, 0.12), transparent 34%),
+        radial-gradient(circle at 72% 96%, rgba(185, 243, 106, 0.10), transparent 40%);
+}
+
+.cutly-glass {
+    background: linear-gradient(135deg, var(--g-hi) 0%, var(--g-lo) 38%, transparent 62%, var(--g-lo) 100%), var(--g-tint);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+    border-color: var(--g-line);
+    box-shadow: inset 0 1px 0 var(--g-hi), inset 0 -1px 0 var(--g-lo), inset 0 0 22px var(--g-lo), var(--g-shadow);
+}
+
+.cutly-topbar {
+    height: 72px;
+    border-bottom: 1px solid var(--g-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(16px, 3vw, 48px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: inset 0 -1px 0 var(--g-lo), 0 8px 28px rgba(36, 52, 24, 0.08);
+}
+
+.cutly-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 800 23px 'Manrope', sans-serif;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+}
+
+.cutly-brand-mark {
+    width: 37px;
+    height: 37px;
+    border-radius: 13px;
+    background: var(--lime);
+    color: #24301b;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.cutly-topbtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--g-line);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.cutly-topbtn:hover {
+    transform: translateY(-1px);
+}
+
+.cutly-badge-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #eb765e;
+    border: 1px solid var(--white);
+    border-radius: 50%;
+    top: 7px;
+    right: 7px;
+}
+
+.cutly-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #e9f3db;
+    color: #4e7125;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+body.dark-mode .cutly-avatar {
+    background: #34442a;
+    color: #d5f5a9;
+}
+
+.cutly-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: calc(100vh - 72px);
+}
+
+.cutly-sidebar {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    overflow-y: auto;
+    border-right: 1px solid var(--g-line);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--g-lo), transparent 40%), var(--g-tint);
+    -webkit-backdrop-filter: var(--g-blur);
+    backdrop-filter: var(--g-blur);
+}
+
+.cutly-side-caption {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #a0a898;
+    padding: 12px;
+}
+
+.cutly-nav {
+    display: grid;
+    gap: 5px;
+}
+
+.cutly-nav a {
+    padding: 12px 13px;
+    border-radius: 10px;
+    color: #707b69;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.18s, color 0.18s;
+}
+
+body.dark-mode .cutly-nav a {
+    color: #b1bca8;
+}
+
+.cutly-nav a i {
+    width: 17px;
+    text-align: center;
+}
+
+.cutly-nav a.active {
+    background: #eaf6dc;
+    color: #42631d;
+}
+
+body.dark-mode .cutly-nav a.active {
+    background: #34442a;
+    color: #d5f5a9;
+}
+
+.cutly-side-promo {
+    background: #20271d;
+    border-radius: 15px;
+    padding: 16px;
+    color: white;
+    margin: 24px 4px 15px;
+}
+
+.cutly-side-promo i {
+    color: var(--lime);
+    font-size: 18px;
+}
+
+.cutly-side-promo b {
+    display: block;
+    font-size: 12px;
+    margin: 10px 0 5px;
+}
+
+.cutly-side-promo span {
+    color: #bac4b2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.cutly-sidebar-bottom {
+    margin-top: auto;
+    padding: 14px 10px;
+    color: #a0a797;
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.cutly-main {
+    padding: 32px clamp(18px, 3vw, 56px) 70px;
+    min-width: 0;
+}
+
+.cutly-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 900;
+    color: #82946d;
+    text-transform: uppercase;
+}
+
+body.dark-mode .cutly-eyebrow {
+    color: #9fbd7c;
+}
+
+.cutly-pagehead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.cutly-pagehead h1 {
+    font: 800 29px 'Manrope', sans-serif;
+    letter-spacing: -1.2px;
+    margin: 7px 0;
+    color: var(--ink);
+}
+
+.cutly-pagehead p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.cutly-btn {
+    border-radius: 11px;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: 0.18s;
+    cursor: pointer;
+    border: 0;
+}
+
+.cutly-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.cutly-btn.primary {
+    background: var(--lime);
+    color: #25311a;
+}
+
+.cutly-btn.primary:hover:not(:disabled) {
+    background: var(--lime2);
+}
+
+.cutly-btn.light {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+.cutly-btn.outline {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.cutly-btn.danger {
+    background: #fff0ed;
+    color: #bd5144;
+}
+
+body.dark-mode .cutly-btn.danger {
+    background: #3b2623;
+    color: #f0a89c;
+}
+
+.cutly-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.cutly-stat,
+.cutly-panel,
+.cutly-shop-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.cutly-stat {
+    padding: 16px;
+}
+
+.cutly-statline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cutly-stat-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #f0f7e6;
+    color: #6c9631;
+    display: grid;
+    place-items: center;
+}
+
+body.dark-mode .cutly-stat-icon {
+    background: #2f3d27;
+    color: #b9f36a;
+}
+
+.cutly-stat strong {
+    font: 800 26px 'Manrope', sans-serif;
+    display: block;
+    margin: 10px 0 3px;
+    color: var(--ink);
+}
+
+.cutly-stat small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.cutly-grid2 {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 15px;
+}
+
+.cutly-panel {
+    padding: 19px;
+    min-width: 0;
+}
+
+.cutly-panelhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cutly-panelhead h3 {
+    font: 800 14px 'Manrope', sans-serif;
+    margin: 0;
+    color: var(--ink);
+}
+
+.cutly-summary {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.cutly-person {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: #eaf0e2;
+    color: #687d4f;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+body.dark-mode .cutly-person {
+    background: #303b2b;
+    color: #dce8d2;
+}
+
+.cutly-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #edf6e3;
+    color: #60842c;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+body.dark-mode .cutly-status {
+    background: #2d4021;
+    color: #c3ec92;
+}
+
+.cutly-status.pending {
+    background: #fff4dc;
+    color: #a47a28;
+}
+
+body.dark-mode .cutly-status.pending {
+    background: #463a1c;
+    color: #f0cd7c;
+}
+
+.cutly-status.cancel {
+    background: #ffefec;
+    color: #c05d4e;
+}
+
+body.dark-mode .cutly-status.cancel {
+    background: #472a25;
+    color: #f1a79b;
+}
+
+.cutly-status.done {
+    background: #edf0f1;
+    color: #6b757c;
+}
+
+body.dark-mode .cutly-status.done {
+    background: #2c3436;
+    color: #aab6bb;
+}
+
+.cutly-mobile-nav {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .cutly-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 740px) {
+    .cutly-topbar {
+        height: 63px;
+        padding: 0 15px;
+    }
+
+    .cutly-layout {
+        display: block;
+        min-height: calc(100vh - 63px);
+    }
+
+    .cutly-sidebar {
+        display: none;
+    }
+
+    .cutly-main {
+        padding: 23px 14px 104px;
+    }
+
+    .cutly-pagehead h1 {
+        font-size: 24px;
+    }
+
+    .cutly-grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .cutly-stats {
+        gap: 8px;
+    }
+
+    .cutly-stat {
+        padding: 12px;
+    }
+
+    .cutly-stat strong {
+        font-size: 22px;
+    }
+
+    .cutly-mobile-nav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        border: 1px solid var(--g-line);
+        border-radius: 30px;
+        padding: 7px 6px;
+        justify-content: space-between;
+        z-index: 30;
+    }
+
+    .cutly-mobile-nav a {
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 7px 6px;
+        border-radius: 22px;
+        min-width: 44px;
+        flex: 1;
+        transition: background 0.25s, color 0.25s;
+    }
+
+    .cutly-mobile-nav a i {
+        font-size: 16px;
+    }
+
+    .cutly-mobile-nav a.active {
+        color: #42631d;
+        background: rgba(185, 243, 106, 0.42);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+
+    body.dark-mode .cutly-mobile-nav a.active {
+        color: #b9f36a;
+        background: rgba(185, 243, 106, 0.20);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+}

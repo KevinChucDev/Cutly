@@ -22,11 +22,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+  public function boot(): void
     {
         Schema::defaultStringLength(191);
-        $this->configureDefaults();
     }
+
 
     /**
      * Configure default behaviors for production-ready applications.
